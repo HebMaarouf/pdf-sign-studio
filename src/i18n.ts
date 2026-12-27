@@ -178,7 +178,7 @@ const ar: Record<MessageKey, string> = {
    pageN: 'صفحة {n}',
 
    signature: 'توقيع',
-   initials: 'أحرف أولى',
+   initials: 'توقيع مختصر',
    date: 'تاريخ',
    text: 'نص',
    checkbox: 'مربع اختيار',
@@ -187,7 +187,7 @@ const ar: Record<MessageKey, string> = {
    filled: 'مكتمل',
 
    addSignature: 'أضف توقيعك',
-   addInitials: 'أضف أحرفك الأولى',
+   addInitials: 'أضف توقيعك المختصر',
    signingAsName: 'التوقيع باسم {name}',
    draw: 'رسم',
    type: 'كتابة',
