@@ -1,9 +1,19 @@
 import { useI18n } from '../hooks/useI18n';
+import type { MessageKey } from '../i18n';
 import { useAppDispatch, useAppSelector } from '../store';
 import { fieldSelected } from '../store/editorSlice';
 import { fieldRemoved, fieldUpdated, selectFields } from '../store/fieldsSlice';
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
+
+const SHORTCUTS: { keys: string[]; label: MessageKey }[] = [
+   { keys: ['Delete'], label: 'keyDelete' },
+   { keys: ['← ↑ → ↓'], label: 'keyArrows' },
+   { keys: ['Shift', '← ↑ → ↓'], label: 'keyArrowsFast' },
+   { keys: ['Ctrl', 'Z'], label: 'keyUndo' },
+   { keys: ['Ctrl', 'Y'], label: 'keyRedo' },
+   { keys: ['Esc'], label: 'keyEsc' },
+];
 
 export function PropertiesPanel() {
    const dispatch = useAppDispatch();
@@ -31,16 +41,19 @@ export function PropertiesPanel() {
                <h3>{t('documentTitle')}</h3>
                <p className="hint">{t('fieldsPlaced', { n: fields.length })}</p>
                <h3>{t('shortcuts')}</h3>
-               <dl className="keys">
-                  <dt dir="ltr">Delete</dt>
-                  <dd>{t('keyDelete')}</dd>
-                  <dt dir="ltr">Arrows</dt>
-                  <dd>{t('keyArrows')}</dd>
-                  <dt dir="ltr">Ctrl+Z / Ctrl+Y</dt>
-                  <dd>{t('keyUndo')}</dd>
-                  <dt dir="ltr">Esc</dt>
-                  <dd>{t('keyEsc')}</dd>
-               </dl>
+               <ul className="shortcuts">
+                  {SHORTCUTS.map(({ keys, label }) => (
+                     <li key={label}>
+                        <span>{t(label)}</span>
+                        {/* Key names read left to right in both languages. */}
+                        <span className="shortcuts__keys" dir="ltr">
+                           {keys.map((k, i) => (
+                              <kbd key={i}>{k}</kbd>
+                           ))}
+                        </span>
+                     </li>
+                  ))}
+               </ul>
             </section>
          </aside>
       );

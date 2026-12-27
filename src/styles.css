@@ -352,17 +352,22 @@ input.signer__name:focus {
    gap: 0.4rem;
 }
 
+/* Icon above the label: every tool keeps one tidy line of text in any language. */
 .tool {
    display: flex;
+   flex-direction: column;
    align-items: center;
-   gap: 0.45rem;
-   padding: 0.5rem 0.55rem;
+   justify-content: center;
+   gap: 0.2rem;
+   padding: 0.5rem 0.35rem;
    border: 1px solid var(--border);
    border-radius: 8px;
    background: var(--surface);
-   font-size: 0.88rem;
+   font-size: 0.84rem;
+   line-height: 1.3;
+   white-space: nowrap;
    cursor: pointer;
-   text-align: start;
+   text-align: center;
 }
 
 .tool:hover {
@@ -627,8 +632,7 @@ input.signer__name:focus {
    gap: 0.5rem;
 }
 
-.coords,
-.keys {
+.coords {
    display: grid;
    grid-template-columns: auto 1fr;
    gap: 0.3rem 0.8rem;
@@ -636,20 +640,51 @@ input.signer__name:focus {
    font-size: 0.85rem;
 }
 
-.coords dt,
-.keys dt {
+.coords dt {
    color: var(--muted);
 }
 
-.coords dd,
-.keys dd {
+.coords dd {
    margin: 0;
    font-variant-numeric: tabular-nums;
 }
 
-.keys dt {
+.shortcuts {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+   display: grid;
+   gap: 0.45rem;
+   font-size: 0.85rem;
+}
+
+.shortcuts li {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 0.75rem;
+}
+
+.shortcuts__keys {
+   display: inline-flex;
+   gap: 0.25rem;
+   flex: none;
+}
+
+kbd {
+   display: inline-block;
+   min-width: 1.6rem;
+   padding: 0.05rem 0.4rem;
+   border: 1px solid var(--border);
+   border-bottom-width: 2px;
+   border-radius: 5px;
+   background: #f6f7fa;
    font-family: ui-monospace, Consolas, monospace;
-   font-size: 0.78rem;
+   font-size: 0.72rem;
+   line-height: 1.5;
+   text-align: center;
+   color: var(--text);
+   white-space: nowrap;
 }
 
 /* Empty state */
