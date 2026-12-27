@@ -820,3 +820,13 @@ input.signer__name:focus {
    border-top: 1px solid var(--border);
    background: #f8f9fb;
 }
+
+@media (max-width: 1150px) {
+   .toolbar {
+      gap: 0.5rem 0.6rem;
+   }
+
+   .toolbar__file {
+      display: none;
+   }
+}
