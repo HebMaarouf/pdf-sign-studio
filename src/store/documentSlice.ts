@@ -1,11 +1,13 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import type { MessageKey } from '../i18n';
 import type { PageSize } from '../types';
 
 interface DocumentState {
    name: string;
    pages: PageSize[];
    status: 'empty' | 'loading' | 'ready' | 'error';
-   error?: string;
+   /** A translation key, so the message follows the interface language. */
+   error?: MessageKey;
 }
 
 const initialState: DocumentState = { name: '', pages: [], status: 'empty' };
@@ -23,7 +25,7 @@ const documentSlice = createSlice({
          state.name = action.payload.name;
          state.pages = action.payload.pages;
       },
-      documentFailed(state, action: PayloadAction<string>) {
+      documentFailed(state, action: PayloadAction<MessageKey>) {
          state.status = state.pages.length ? 'ready' : 'error';
          state.error = action.payload;
       },

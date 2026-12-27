@@ -13,6 +13,10 @@
    line-height: 1.5;
 }
 
+:root:lang(ar) {
+   font-family: 'Segoe UI', Tahoma, 'Noto Sans Arabic', system-ui, sans-serif;
+}
+
 * {
    box-sizing: border-box;
 }
@@ -239,11 +243,11 @@ h3 {
 }
 
 .sidebar {
-   border-right: 1px solid var(--border);
+   border-inline-end: 1px solid var(--border);
 }
 
 .props {
-   border-left: 1px solid var(--border);
+   border-inline-start: 1px solid var(--border);
 }
 
 @media (max-width: 1150px) {
@@ -256,8 +260,8 @@ h3 {
    }
 
    .props {
-      border-left: 0;
-      border-right: 1px solid var(--border);
+      border-inline-start: 0;
+      border-inline-end: 1px solid var(--border);
       border-top: 1px solid var(--border);
    }
 }
@@ -358,7 +362,7 @@ input.signer__name:focus {
    background: var(--surface);
    font-size: 0.88rem;
    cursor: pointer;
-   text-align: left;
+   text-align: start;
 }
 
 .tool:hover {
@@ -580,7 +584,7 @@ input.signer__name:focus {
    background: transparent;
    font-size: 0.88rem;
    cursor: pointer;
-   text-align: left;
+   text-align: start;
 }
 
 .todo__item:hover {
@@ -598,7 +602,7 @@ input.signer__name:focus {
 }
 
 .todo__item small {
-   margin-left: auto;
+   margin-inline-start: auto;
    color: var(--muted);
 }
 
@@ -829,4 +833,15 @@ input.signer__name:focus {
    .toolbar__file {
       display: none;
    }
+}
+
+.lang-switch {
+   font-weight: 700;
+}
+
+/* Arabic has no letter case, and letter spacing breaks joined letters. */
+:lang(ar) .panel h3 {
+   text-transform: none;
+   letter-spacing: 0;
+   font-size: 0.82rem;
 }

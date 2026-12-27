@@ -1,3 +1,5 @@
+import { useI18n } from '../hooks/useI18n';
+
 interface Props {
    loading: boolean;
    onPickFile: () => void;
@@ -5,24 +7,22 @@ interface Props {
 }
 
 export function EmptyState({ loading, onPickFile, onOpenSample }: Props) {
+   const { t } = useI18n();
    return (
       <div className="empty">
          <div className="empty__card">
             <div className="empty__icon" aria-hidden="true">✍</div>
-            <h1>Sign any PDF in your browser</h1>
-            <p>
-               Place signature, date, text and checkbox fields for several signers, sign them, and download the
-               signed file. Your PDF never leaves your computer.
-            </p>
+            <h1>{t('emptyTitle')}</h1>
+            <p>{t('emptyText')}</p>
             <div className="empty__actions">
                <button className="btn btn--primary" onClick={onOpenSample} disabled={loading}>
-                  {loading ? 'Opening…' : 'Try the sample agreement'}
+                  {loading ? t('opening') : t('trySample')}
                </button>
                <button className="btn btn--ghost" onClick={onPickFile} disabled={loading}>
-                  Open your own PDF
+                  {t('openOwn')}
                </button>
             </div>
-            <p className="muted">or drop a PDF anywhere on this page</p>
+            <p className="muted">{t('orDrop')}</p>
          </div>
       </div>
    );

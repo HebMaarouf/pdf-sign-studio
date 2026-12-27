@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useI18n } from '../hooks/useI18n';
 import { useAppDispatch } from '../store';
 import { fieldValueSet } from '../store/fieldsSlice';
 import type { Field } from '../types';
@@ -10,7 +11,8 @@ interface Props {
 }
 
 const INK = '#14213d';
-const SCRIPT_FONT = '"Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive';
+// Latin script fonts first; Arabic letters fall through to the Arabic calligraphy fonts that ship with Windows.
+const SCRIPT_FONT = '"Segoe Script", "Brush Script MT", "Lucida Handwriting", "Aldhabi", "Diwani Letter", "Arabic Typesetting", cursive';
 
 /** Crops a canvas to the area that has ink, so the signature fills its field when placed. */
 function trimToInk(source: HTMLCanvasElement): string | null {
@@ -56,6 +58,7 @@ function renderTyped(text: string): string | null {
 
 export function SignatureDialog({ field, signerName, onClose }: Props) {
    const dispatch = useAppDispatch();
+   const { t } = useI18n();
    const isInitials = field.type === 'initials';
    const defaultText = isInitials
       ? signerName.split(/\s+/).map((p) => p[0]?.toUpperCase() ?? '').join('')
@@ -131,15 +134,15 @@ export function SignatureDialog({ field, signerName, onClose }: Props) {
       <div className="dialog-backdrop" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
          <div className="dialog" role="dialog" aria-modal="true" aria-labelledby="sig-title">
             <header className="dialog__head">
-               <h2 id="sig-title">{isInitials ? 'Add your initials' : 'Add your signature'}</h2>
-               <span className="muted">Signing as {signerName}</span>
+               <h2 id="sig-title">{isInitials ? t('addInitials') : t('addSignature')}</h2>
+               <span className="muted">{t('signingAsName', { name: signerName })}</span>
             </header>
             <div className="tabs" role="tablist">
                <button role="tab" aria-selected={tab === 'draw'} className={tab === 'draw' ? 'is-active' : ''} onClick={() => setTab('draw')}>
-                  Draw
+                  {t('draw')}
                </button>
                <button role="tab" aria-selected={tab === 'type'} className={tab === 'type' ? 'is-active' : ''} onClick={() => setTab('type')}>
-                  Type
+                  {t('type')}
                </button>
             </div>
             {tab === 'draw' ? (
@@ -151,14 +154,14 @@ export function SignatureDialog({ field, signerName, onClose }: Props) {
                      onPointerMove={onMove}
                      onPointerUp={() => (last.current = null)}
                      onPointerCancel={() => (last.current = null)}
-                     aria-label="Signature drawing area"
+                     aria-label={t('drawAria')}
                   />
-                  {!hasInk && <span className="pad__hint">Draw here with your mouse, pen or finger</span>}
+                  {!hasInk && <span className="pad__hint">{t('drawHint')}</span>}
                </div>
             ) : (
                <div className="typed">
-                  <input value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={40} aria-label="Type your name" autoFocus />
-                  <div className="typed__preview" style={{ fontFamily: SCRIPT_FONT }}>
+                  <input value={typed} onChange={(e) => setTyped(e.target.value)} maxLength={40} aria-label={t('typeAria')} dir="auto" autoFocus />
+                  <div className="typed__preview" style={{ fontFamily: SCRIPT_FONT }} dir="auto">
                      {typed || ' '}
                   </div>
                </div>
@@ -166,15 +169,15 @@ export function SignatureDialog({ field, signerName, onClose }: Props) {
             <footer className="dialog__foot">
                {tab === 'draw' && (
                   <button className="btn btn--ghost" onClick={clear} disabled={!hasInk}>
-                     Clear
+                     {t('clear')}
                   </button>
                )}
                <span className="spacer" />
                <button className="btn btn--ghost" onClick={onClose}>
-                  Cancel
+                  {t('cancel')}
                </button>
                <button className="btn btn--primary" onClick={apply} disabled={!canApply}>
-                  Apply
+                  {t('apply')}
                </button>
             </footer>
          </div>

@@ -1,12 +1,13 @@
+import { useI18n } from '../hooks/useI18n';
 import { useAppDispatch, useAppSelector } from '../store';
 import { fieldSelected } from '../store/editorSlice';
 import { fieldRemoved, fieldUpdated, selectFields } from '../store/fieldsSlice';
-import { FIELD_LABELS } from '../types';
 
 const pct = (n: number) => `${(n * 100).toFixed(1)}%`;
 
 export function PropertiesPanel() {
    const dispatch = useAppDispatch();
+   const { t, fieldLabel, signerName } = useI18n();
    const { mode, selectedId, signers } = useAppSelector((s) => s.editor);
    const fields = useAppSelector(selectFields);
    const field = fields.find((f) => f.id === selectedId);
@@ -15,9 +16,9 @@ export function PropertiesPanel() {
       return (
          <aside className="props">
             <section className="panel">
-               <h3>How signing works</h3>
-               <p className="hint">Choose who is signing on the left. Their fields are highlighted; the others are locked.</p>
-               <p className="hint">Click a signature to draw or type it, click a date to fill in today, and type straight into text fields.</p>
+               <h3>{t('howSigningTitle')}</h3>
+               <p className="hint">{t('howSigning1')}</p>
+               <p className="hint">{t('howSigning2')}</p>
             </section>
          </aside>
       );
@@ -27,20 +28,18 @@ export function PropertiesPanel() {
       return (
          <aside className="props">
             <section className="panel">
-               <h3>Document</h3>
-               <p className="hint">
-                  {fields.length} field{fields.length === 1 ? '' : 's'} placed. Select a field to edit it.
-               </p>
-               <h3>Shortcuts</h3>
+               <h3>{t('documentTitle')}</h3>
+               <p className="hint">{t('fieldsPlaced', { n: fields.length })}</p>
+               <h3>{t('shortcuts')}</h3>
                <dl className="keys">
-                  <dt>Delete</dt>
-                  <dd>Remove field</dd>
-                  <dt>Arrows</dt>
-                  <dd>Nudge (Shift: more)</dd>
-                  <dt>Ctrl+Z / Ctrl+Y</dt>
-                  <dd>Undo / redo</dd>
-                  <dt>Esc</dt>
-                  <dd>Cancel / deselect</dd>
+                  <dt dir="ltr">Delete</dt>
+                  <dd>{t('keyDelete')}</dd>
+                  <dt dir="ltr">Arrows</dt>
+                  <dd>{t('keyArrows')}</dd>
+                  <dt dir="ltr">Ctrl+Z / Ctrl+Y</dt>
+                  <dd>{t('keyUndo')}</dd>
+                  <dt dir="ltr">Esc</dt>
+                  <dd>{t('keyEsc')}</dd>
                </dl>
             </section>
          </aside>
@@ -50,13 +49,13 @@ export function PropertiesPanel() {
    return (
       <aside className="props">
          <section className="panel">
-            <h3>{FIELD_LABELS[field.type]} field</h3>
+            <h3>{t('fieldTitle', { field: fieldLabel(field.type) })}</h3>
             <label className="form-row">
-               <span>Signer</span>
+               <span>{t('signer')}</span>
                <select value={field.signerId} onChange={(e) => dispatch(fieldUpdated({ id: field.id, changes: { signerId: e.target.value } }))}>
                   {signers.map((s) => (
                      <option key={s.id} value={s.id}>
-                        {s.name}
+                        {signerName(s.id)}
                      </option>
                   ))}
                </select>
@@ -67,21 +66,21 @@ export function PropertiesPanel() {
                   checked={field.required}
                   onChange={(e) => dispatch(fieldUpdated({ id: field.id, changes: { required: e.target.checked } }))}
                />
-               <span>Required</span>
+               <span>{t('requiredLabel')}</span>
             </label>
 
-            <h3>Position</h3>
-            <p className="hint">Stored as fractions of the page, so it never moves with zoom or page size.</p>
+            <h3>{t('position')}</h3>
+            <p className="hint">{t('positionHint')}</p>
             <dl className="coords">
                <dt>x</dt>
-               <dd>{pct(field.rect.x)}</dd>
+               <dd dir="ltr">{pct(field.rect.x)}</dd>
                <dt>y</dt>
-               <dd>{pct(field.rect.y)}</dd>
-               <dt>width</dt>
-               <dd>{pct(field.rect.w)}</dd>
-               <dt>height</dt>
-               <dd>{pct(field.rect.h)}</dd>
-               <dt>page</dt>
+               <dd dir="ltr">{pct(field.rect.y)}</dd>
+               <dt>{t('width')}</dt>
+               <dd dir="ltr">{pct(field.rect.w)}</dd>
+               <dt>{t('height')}</dt>
+               <dd dir="ltr">{pct(field.rect.h)}</dd>
+               <dt>{t('page')}</dt>
                <dd>{field.page + 1}</dd>
             </dl>
 
@@ -92,7 +91,7 @@ export function PropertiesPanel() {
                   dispatch(fieldSelected(null));
                }}
             >
-               Delete field
+               {t('deleteField')}
             </button>
          </section>
       </aside>

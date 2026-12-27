@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState, type DragEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type DragEvent } from 'react';
 import { DocumentView } from './components/DocumentView';
 import { EmptyState } from './components/EmptyState';
 import { PropertiesPanel } from './components/PropertiesPanel';
@@ -6,6 +6,8 @@ import { Sidebar } from './components/Sidebar';
 import { SignatureDialog } from './components/SignatureDialog';
 import { Toolbar } from './components/Toolbar';
 import { useDocumentLoader } from './hooks/useDocumentLoader';
+import { useI18n } from './hooks/useI18n';
+import { LANG_STORAGE_KEY } from './i18n';
 import { useKeyboardShortcuts } from './hooks/useKeyboardShortcuts';
 import { useAppDispatch, useAppSelector } from './store';
 import { errorDismissed } from './store/documentSlice';
@@ -15,11 +17,22 @@ export default function App() {
    const dispatch = useAppDispatch();
    const { pdf, openFile, openSample } = useDocumentLoader();
    const { status, error } = useAppSelector((s) => s.document);
-   const signers = useAppSelector((s) => s.editor.signers);
+   const { t, lang, signerName } = useI18n();
    const [signingField, setSigningField] = useState<Field | null>(null);
    const [dragging, setDragging] = useState(false);
    const fileInput = useRef<HTMLInputElement>(null);
    useKeyboardShortcuts();
+
+   // The whole interface follows the language: lang and dir on <html> flip the layout to RTL.
+   useEffect(() => {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      try {
+         localStorage.setItem(LANG_STORAGE_KEY, lang);
+      } catch {
+         // Storage can be unavailable (private mode); the choice then lasts for this visit only.
+      }
+   }, [lang]);
 
    const ready = status === 'ready' && pdf;
    const closeDialog = useCallback(() => setSigningField(null), []);
@@ -45,9 +58,9 @@ export default function App() {
 
          {error && (
             <div className="alert" role="alert">
-               {error}
+               {t(error)}
                <button className="btn btn--ghost btn--small" onClick={() => dispatch(errorDismissed())}>
-                  Dismiss
+                  {t('dismiss')}
                </button>
             </div>
          )}
@@ -77,12 +90,12 @@ export default function App() {
             </>
          )}
 
-         {dragging && <div className="dropzone">Drop the PDF to open it</div>}
+         {dragging && <div className="dropzone">{t('dropHere')}</div>}
 
          {signingField && (
             <SignatureDialog
                field={signingField}
-               signerName={signers.find((s) => s.id === signingField.signerId)?.name ?? ''}
+               signerName={signerName(signingField.signerId)}
                onClose={closeDialog}
             />
          )}

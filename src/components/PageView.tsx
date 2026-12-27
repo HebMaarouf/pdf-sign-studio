@@ -5,6 +5,7 @@ import { fieldSelected, toolSelected } from '../store/editorSlice';
 import { fieldAdded } from '../store/fieldsSlice';
 import type { Field, PageSize } from '../types';
 import { fieldSizeFor, pointToNormalized, rectAround } from '../utils/geometry';
+import { useI18n } from '../hooks/useI18n';
 import { FieldBox } from './FieldBox';
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
  */
 export const PageView = memo(function PageView({ pdf, index, size, zoom, fields, onRequestSignature }: Props) {
    const dispatch = useAppDispatch();
+   const { t } = useI18n();
    const mode = useAppSelector((s) => s.editor.mode);
    const activeTool = useAppSelector((s) => s.editor.activeTool);
    const activeSignerId = useAppSelector((s) => s.editor.activeSignerId);
@@ -101,7 +103,7 @@ export const PageView = memo(function PageView({ pdf, index, size, zoom, fields,
          style={{ width: size.width * zoom, height: size.height * zoom }}
          data-page={index}
       >
-         <canvas ref={canvasRef} className="page__canvas" aria-label={`Page ${index + 1}`} />
+         <canvas ref={canvasRef} className="page__canvas" aria-label={t('pageN', { n: index + 1 })} />
          <div
             className={`page__overlay${mode === 'design' && activeTool ? ' is-placing' : ''}`}
             onPointerDown={onOverlayPointerDown}
@@ -110,9 +112,7 @@ export const PageView = memo(function PageView({ pdf, index, size, zoom, fields,
                <FieldBox key={f.id} field={f} pageSize={size} zoom={zoom} onRequestSignature={onRequestSignature} />
             ))}
          </div>
-         <span className="page__number">
-            Page {index + 1}
-         </span>
+         <span className="page__number" dir="auto">{t('pageN', { n: index + 1 })}</span>
       </div>
    );
 });

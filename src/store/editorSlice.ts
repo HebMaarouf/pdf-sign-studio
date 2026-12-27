@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { initialLanguage, type Lang } from '../i18n';
 import type { FieldType, Mode, Signer } from '../types';
 import { clamp } from '../utils/geometry';
 
@@ -15,6 +16,7 @@ interface EditorState {
    signers: Signer[];
    /** In design mode: who new fields belong to. In sign mode: who is signing now. */
    activeSignerId: string;
+   language: Lang;
 }
 
 const initialState: EditorState = {
@@ -23,10 +25,12 @@ const initialState: EditorState = {
    activeTool: null,
    selectedId: null,
    signers: [
-      { id: 's1', name: 'Client', color: SIGNER_COLORS[0] },
-      { id: 's2', name: 'Company', color: SIGNER_COLORS[1] },
+      // Empty names show a translated default (Client, Company) until the user types one.
+      { id: 's1', name: '', color: SIGNER_COLORS[0] },
+      { id: 's2', name: '', color: SIGNER_COLORS[1] },
    ],
    activeSignerId: 's1',
+   language: initialLanguage(),
 };
 
 const editorSlice = createSlice({
@@ -50,7 +54,7 @@ const editorSlice = createSlice({
       signerAdded(state) {
          if (state.signers.length >= SIGNER_COLORS.length) return;
          const n = state.signers.length + 1;
-         const signer = { id: `s${Date.now()}`, name: `Signer ${n}`, color: SIGNER_COLORS[n - 1] };
+         const signer = { id: `s${Date.now()}`, name: '', color: SIGNER_COLORS[n - 1] };
          state.signers.push(signer);
          state.activeSignerId = signer.id;
       },
@@ -60,6 +64,9 @@ const editorSlice = createSlice({
       },
       activeSignerChanged(state, action: PayloadAction<string>) {
          state.activeSignerId = action.payload;
+      },
+      languageChanged(state, action: PayloadAction<Lang>) {
+         state.language = action.payload;
       },
       editorReset(state) {
          state.mode = 'design';
@@ -77,6 +84,7 @@ export const {
    signerAdded,
    signerRenamed,
    activeSignerChanged,
+   languageChanged,
    editorReset,
 } = editorSlice.actions;
 

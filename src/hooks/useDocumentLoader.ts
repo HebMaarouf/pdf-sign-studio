@@ -28,7 +28,7 @@ export function useDocumentLoader() {
             dispatch(fieldsReset(fields));
             dispatch(editorReset());
          } catch {
-            dispatch(documentFailed('This file could not be opened. Is it a valid, unlocked PDF?'));
+            dispatch(documentFailed('errOpen'));
          }
       },
       [dispatch],
@@ -37,11 +37,11 @@ export function useDocumentLoader() {
    const openFile = useCallback(
       async (file: File) => {
          if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-            dispatch(documentFailed('Please choose a PDF file.'));
+            dispatch(documentFailed('errNotPdf'));
             return;
          }
          if (file.size > MAX_FILE_SIZE) {
-            dispatch(documentFailed('That file is larger than 25 MB.'));
+            dispatch(documentFailed('errTooBig'));
             return;
          }
          await load(new Uint8Array(await file.arrayBuffer()), file.name);

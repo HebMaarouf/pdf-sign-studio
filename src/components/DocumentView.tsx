@@ -22,7 +22,9 @@ export function DocumentView({ pdf, onRequestSignature }: Props) {
    }, [fields]);
 
    return (
-      <div className="pages">
+      // PDF pages keep their own left-to-right geometry in both languages: fields are placed
+      // with left/top percentages, so the page area must never be mirrored.
+      <div className="pages" dir="ltr">
          {pages.map((size, i) => (
             <PageView
                key={i}

@@ -14,6 +14,7 @@ Built with **React 19, TypeScript, Redux Toolkit, pdf.js and pdf-lib**.
 - **Download signed PDF:** values are burned into the original file with pdf-lib. Text in Arabic or any non-Latin script is drawn by the browser (joined letters, right-to-left) and embedded, since the standard PDF fonts only cover Latin.
 - **Undo / redo** for every layout change, plus keyboard shortcuts (Delete, arrows to nudge, Ctrl+Z / Ctrl+Y, Esc).
 - **Zoom** from 50% to 200%. Fields never drift.
+- **Arabic and English interface** with full right-to-left layout, a language switch that is remembered, and Arabic dates. The PDF page itself is never mirrored.
 - **Lazy page rendering:** pages are drawn with pdf.js only when they scroll near the screen.
 - **Sample agreement** generated in the browser, with fields already placed, to try it in one click.
 

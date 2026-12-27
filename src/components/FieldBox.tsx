@@ -2,7 +2,9 @@ import { memo, useRef, useState, type PointerEvent } from 'react';
 import { useAppDispatch, useAppSelector } from '../store';
 import { fieldSelected } from '../store/editorSlice';
 import { fieldUpdated, fieldValueSet } from '../store/fieldsSlice';
-import { FIELD_LABELS, type Field, type NormRect, type PageSize } from '../types';
+import { useI18n } from '../hooks/useI18n';
+import { formatToday } from '../i18n';
+import type { Field, NormRect, PageSize } from '../types';
 import { moveRect, resizeRect } from '../utils/geometry';
 
 interface Props {
@@ -21,9 +23,6 @@ interface DragState {
    moved: boolean;
 }
 
-export const today = () =>
-   new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
-
 /**
  * One field on a page. Position and size are CSS percentages taken straight from the
  * normalized rectangle, so zooming never moves a field. While dragging, the preview lives
@@ -32,6 +31,7 @@ export const today = () =>
  */
 export const FieldBox = memo(function FieldBox({ field, pageSize, zoom, onRequestSignature }: Props) {
    const dispatch = useAppDispatch();
+   const { t, lang, fieldLabel, signerName } = useI18n();
    const mode = useAppSelector((s) => s.editor.mode);
    const isSelected = useAppSelector((s) => s.editor.selectedId === field.id);
    const signer = useAppSelector((s) => s.editor.signers.find((x) => x.id === field.signerId));
@@ -81,7 +81,7 @@ export const FieldBox = memo(function FieldBox({ field, pageSize, zoom, onReques
       if (mode !== 'sign' || locked) return;
       dispatch(fieldSelected(field.id));
       if (field.type === 'signature' || field.type === 'initials') onRequestSignature(field);
-      else if (field.type === 'date') dispatch(fieldValueSet({ id: field.id, value: field.value ? undefined : today() }));
+      else if (field.type === 'date') dispatch(fieldValueSet({ id: field.id, value: field.value ? undefined : formatToday(lang) }));
       else if (field.type === 'checkbox') dispatch(fieldValueSet({ id: field.id, value: field.value ? undefined : 'true' }));
    };
 
@@ -92,22 +92,22 @@ export const FieldBox = memo(function FieldBox({ field, pageSize, zoom, onReques
                className="field__input"
                style={{ fontSize }}
                value={field.value ?? ''}
-               placeholder="Type here"
+               placeholder={t('typeHere')}
                dir="auto"
                onChange={(e) => dispatch(fieldValueSet({ id: field.id, value: e.target.value || undefined }))}
-               aria-label={`${FIELD_LABELS[field.type]} field`}
+               aria-label={fieldLabel(field.type)}
             />
          );
       }
       if (field.value) {
-         if (field.type === 'signature' || field.type === 'initials') return <img src={field.value} alt="Signature" draggable={false} />;
+         if (field.type === 'signature' || field.type === 'initials') return <img src={field.value} alt={fieldLabel(field.type)} draggable={false} />;
          if (field.type === 'checkbox') return <span className="field__check" style={{ fontSize: fontSize * 1.4 }}>✓</span>;
          return <span className="field__text" style={{ fontSize }} dir="auto">{field.value}</span>;
       }
       if (field.type === 'checkbox') return null;
       return (
          <span className="field__label">
-            {FIELD_LABELS[field.type]}
+            {fieldLabel(field.type)}
             {field.required && <span aria-hidden="true"> *</span>}
          </span>
       );
@@ -138,7 +138,7 @@ export const FieldBox = memo(function FieldBox({ field, pageSize, zoom, onReques
          }}
          role="button"
          tabIndex={locked ? -1 : 0}
-         aria-label={`${FIELD_LABELS[field.type]} for ${signer?.name ?? 'signer'}${filled ? ', filled' : ''}`}
+         aria-label={t('fieldFor', { field: fieldLabel(field.type), name: signerName(field.signerId) }) + (filled ? ` (${t('filled')})` : '')}
          onPointerDown={(e) => beginDrag(e, 'move')}
          onPointerMove={onPointerMove}
          onPointerUp={endDrag}

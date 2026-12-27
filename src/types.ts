@@ -39,10 +39,3 @@ export interface PageSize {
 
 export type Mode = 'design' | 'sign';
 
-export const FIELD_LABELS: Record<FieldType, string> = {
-   signature: 'Signature',
-   initials: 'Initials',
-   date: 'Date',
-   text: 'Text',
-   checkbox: 'Checkbox',
-};
