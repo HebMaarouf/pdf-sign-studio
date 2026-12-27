@@ -93,6 +93,7 @@ export const FieldBox = memo(function FieldBox({ field, pageSize, zoom, onReques
                style={{ fontSize }}
                value={field.value ?? ''}
                placeholder="Type here"
+               dir="auto"
                onChange={(e) => dispatch(fieldValueSet({ id: field.id, value: e.target.value || undefined }))}
                aria-label={`${FIELD_LABELS[field.type]} field`}
             />
@@ -101,7 +102,7 @@ export const FieldBox = memo(function FieldBox({ field, pageSize, zoom, onReques
       if (field.value) {
          if (field.type === 'signature' || field.type === 'initials') return <img src={field.value} alt="Signature" draggable={false} />;
          if (field.type === 'checkbox') return <span className="field__check" style={{ fontSize: fontSize * 1.4 }}>✓</span>;
-         return <span className="field__text" style={{ fontSize }}>{field.value}</span>;
+         return <span className="field__text" style={{ fontSize }} dir="auto">{field.value}</span>;
       }
       if (field.type === 'checkbox') return null;
       return (

@@ -11,7 +11,7 @@ Built with **React 19, TypeScript, Redux Toolkit, pdf.js and pdf-lib**.
 - **Design mode:** pick a field type and click on a page to place it. Drag to move, use the corner handle to resize, assign it to a signer and mark it required.
 - **Multiple signers:** each signer has a colour; rename them or add up to four.
 - **Sign mode:** switch to a signer and fill only their fields. Draw or type a signature, click a date to fill in today, type into text fields, tick checkboxes. A progress bar and a "Next field" button guide the signer.
-- **Download signed PDF:** values are burned into the original file with pdf-lib.
+- **Download signed PDF:** values are burned into the original file with pdf-lib. Text in Arabic or any non-Latin script is drawn by the browser (joined letters, right-to-left) and embedded, since the standard PDF fonts only cover Latin.
 - **Undo / redo** for every layout change, plus keyboard shortcuts (Delete, arrows to nudge, Ctrl+Z / Ctrl+Y, Esc).
 - **Zoom** from 50% to 200%. Fields never drift.
 - **Lazy page rendering:** pages are drawn with pdf.js only when they scroll near the screen.
